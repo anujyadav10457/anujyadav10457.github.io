@@ -245,3 +245,9 @@ a.card:hover h3{background:var(--grad);-webkit-background-clip:text;background-c
 .course li:last-child{border-bottom:0}
 .ccode{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--a1);padding-top:2px;white-space:nowrap}
 @media (max-width:560px){.course-grid{grid-template-columns:1fr}}
+
+/* ===== round 5: real report figures ===== */
+.thumb{height:auto;aspect-ratio:5/3}
+.thumb img{object-fit:contain}
+.thumb::after{display:none}
+.card:hover .thumb img{transform:scale(1.03)}

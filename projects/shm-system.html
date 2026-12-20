@@ -1,36 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wireless Structural-Health-Monitoring System | Anuj Yadav</title>
-<meta name="description" content="dsPIC33A platform with 8 PZT channels, a 100 Vp-p capable excitation chain and Wi-Fi damage-index maps.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/main.css">
-<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireless Structural-Health-Monitoring System | Anuj Yadav</title>
+  <meta name="description" content="Anuj Yadav — incoming Analog Engineer at Texas Instruments. Dual Degree (B.Tech + M.Tech) Electrical Engineering, IIT Bombay. Analog, mixed-signal and RF IC design: ΔΣ and SAR ADCs, LNAs, mixers, OTAs." />
+  <meta property="og:title" content="Anuj Yadav | Analog, Mixed-Signal & RF IC Design" />
+  <meta property="og:description" content="Dual Degree EE @ IIT Bombay — ΔΣ ADCs, SAR ADCs, LNAs, mixers, OTAs." />
+  <meta property="og:image" content="../assets/img/profile.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
 </head>
-<body>
-<header class="top"><div class="wrap topin">
-<a class="brand" href="../index.html">Anuj Yadav</a>
-<button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu')"><span></span><span></span><span></span></button>
-<nav><ul><li><a href="../index.html">About</a></li><li><a href="../projects.html" class=on>Projects</a></li><li><a href="../teaching.html">Teaching</a></li><li><a href="../academics.html">Academics</a></li><li><a href="../achievements.html">Achievements</a></li><li><a href="../leadership.html">Leadership</a></li><li><button class="theme" aria-label="Toggle light/dark" onclick="toggleTheme()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg></button></li></ul></nav>
-</div></header>
-<main class="wrap">
-<p class="crumb"><a href="../projects.html">← Projects</a></p>
-<h1 class="pt">Wireless Structural-Health-Monitoring System</h1>
-<p class="where big">EE344 · Electronic Design Lab </p>
-<p class="muted">Jan – Apr 2025 · Team of 5 · Guide: Prof. Siddharth Tallur</p>
-<div class="kpis"><div><b>8</b><span>channels</span></div><div><b>20 Vp-p</b><span>excitation</span></div></div>
+<body class="inner">
+  <canvas id="bg"></canvas>
+  <div class="progress" id="progress"></div>
+  <header class="nav" id="nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">AY</span><span class="logo-dot"></span></a>
+    <nav><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../projects.html" class="active">Projects</a></li><li><a href="../teaching.html">Teaching</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../achievements.html">Achievements</a></li><li><a href="../journey.html">Journey</a></li><li><a href="#contact" class="nav-cta">Contact</a></li></ul></nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
 
-<h2 class="sec">What I did</h2>
-<ul class="dots"><li>Eight configurable PZT transducer channels selected through a MUX/switch network</li><li>Tx/Rx PCB chain with DAC7821, MAX1426 ADC, INA128 and an OPA454 driver (up to 100 Vp-p)</li><li>Hand-soldered 48 fine-pitch pins; streamed damage-index maps over ESP32 Wi-Fi</li></ul>
-<p class="muted">Tools: dsPIC33A · KiCAD · ESP32</p>
-<h2 class="sec">Reports</h2>
-<div class="reps"><p class="muted">Report available on request.</p></div>
-</main>
-<footer><div class="wrap">© 2026 Anuj Yadav · Mumbai, India</div></footer>
-<script src="../assets/js/main.js"></script>
+  <section class="section page-top">
+    <a class="back mono reveal" href="../projects.html">← All projects</a>
+    <div class="card-top reveal" style="margin-top:18px"><span class="badge">EE344 · Electronic Design Lab</span><span class="date mono">Jan – Apr 2025</span></div>
+    <h1 class="dtitle reveal">Wireless Structural-Health-Monitoring System</h1>
+    <p class="page-sub reveal">EE344 · Electronic Design Lab · Jan – Apr 2025 · Team of 5 · Guide: Prof. Siddharth Tallur</p>
+    <div class="stats dstats reveal"><div class="stat"><b>8</b><span>channels</span></div><div class="stat"><b>20 Vp-p</b><span>excitation</span></div></div>
+    
+    <div class="dgrid">
+      <div class="skill-card reveal"><h3>What I did</h3><ul class="dlist"><li>Eight configurable PZT transducer channels selected through a MUX/switch network</li><li>Tx/Rx PCB chain with DAC7821, MAX1426 ADC, INA128 and an OPA454 driver (up to 100 Vp-p)</li><li>Hand-soldered 48 fine-pitch pins; streamed damage-index maps over ESP32 Wi-Fi</li></ul></div>
+      <div class="skill-card reveal"><h3>Tools</h3><div class="tags"><span>dsPIC33A</span><span>KiCAD</span><span>ESP32</span></div>
+        <h3 style="margin-top:22px">Reports</h3><div class="hero-cta" style="margin-top:6px"><p class="page-sub">Report available on request.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-box reveal">
+      <h2>Let's talk <span class="grad">circuits</span>.</h2>
+      <p>I'll be joining Texas Instruments in Bengaluru as an Analog Engineer in 2027. Always happy to talk about data converters, RF front-ends or anything silicon.</p>
+      <div class="hero-cta center">
+        <a class="btn btn-primary" href="mailto:anujyadav10457@gmail.com">anujyadav10457@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/anuj-yadav-bb4265249" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="footer mono">© <span id="yr"></span> Anuj Yadav · Mumbai, India</footer>
+  <script src="../assets/script.js"></script>
 </body>
 </html>

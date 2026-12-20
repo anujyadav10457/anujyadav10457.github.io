@@ -1,36 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two-Stage OTA: Design, Layout &amp; Post-Layout | Anuj Yadav</title>
-<meta name="description" content="NMOS-input two-stage OTA with RC and Miller-tracking compensation, laid out with clean DRC/LVS and verified post-layout.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/main.css">
-<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Stage OTA: Design, Layout &amp; Post-Layout | Anuj Yadav</title>
+  <meta name="description" content="Anuj Yadav — incoming Analog Engineer at Texas Instruments. Dual Degree (B.Tech + M.Tech) Electrical Engineering, IIT Bombay. Analog, mixed-signal and RF IC design: ΔΣ and SAR ADCs, LNAs, mixers, OTAs." />
+  <meta property="og:title" content="Anuj Yadav | Analog, Mixed-Signal & RF IC Design" />
+  <meta property="og:description" content="Dual Degree EE @ IIT Bombay — ΔΣ ADCs, SAR ADCs, LNAs, mixers, OTAs." />
+  <meta property="og:image" content="../assets/img/profile.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
 </head>
-<body>
-<header class="top"><div class="wrap topin">
-<a class="brand" href="../index.html">Anuj Yadav</a>
-<button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu')"><span></span><span></span><span></span></button>
-<nav><ul><li><a href="../index.html">About</a></li><li><a href="../projects.html" class=on>Projects</a></li><li><a href="../teaching.html">Teaching</a></li><li><a href="../academics.html">Academics</a></li><li><a href="../achievements.html">Achievements</a></li><li><a href="../leadership.html">Leadership</a></li><li><button class="theme" aria-label="Toggle light/dark" onclick="toggleTheme()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg></button></li></ul></nav>
-</div></header>
-<main class="wrap">
-<p class="crumb"><a href="../projects.html">← Projects</a></p>
-<h1 class="pt">Two-Stage OTA: Design, Layout &amp; Post-Layout</h1>
-<p class="where big">EE618 · CMOS Analog IC Design </p>
-<p class="muted">Oct – Nov 2025 · Guide: Prof. Rajesh Zele · GPDK045, 1.2 V</p>
-<div class="kpis"><div><b>50.27 dB</b><span>DC gain</span></div><div><b>306 MHz</b><span>UGF (tracking)</span></div><div><b>84 nV/√Hz</b><span>spot noise</span></div></div>
-<figure class="fig"><img src="../assets/img/ota.jpg" alt="Figure from the Two-Stage OTA: Design, Layout &amp; Post-Layout report"><figcaption>From the project report.</figcaption></figure>
-<h2 class="sec">What I did</h2>
-<ul class="dots"><li>Targeted DC gain ≥ 50 dB and UGF ≥ 100 MHz at 1.2 V</li><li>Implemented RC and Miller-tracking compensation from hand calculations and corner simulations</li><li>Laid out the OTA in 22.64 × 24.58 µm with clean DRC/LVS; verified with Quantus extraction</li></ul>
-<p class="muted">Tools: Cadence Virtuoso · Spectre · Quantus</p>
-<h2 class="sec">Reports</h2>
-<div class="reps"><a class="rep" href="https://github.com/anujyadav10457/project-reports/blob/main/EE618_OTA_CP1.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v4h4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Checkpoint 1</span></a><a class="rep" href="https://github.com/anujyadav10457/project-reports/blob/main/EE618_OTA_Layout_PostLayout_CP2.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v4h4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Checkpoint 2: layout &amp; post-layout</span></a></div>
-</main>
-<footer><div class="wrap">© 2026 Anuj Yadav · Mumbai, India</div></footer>
-<script src="../assets/js/main.js"></script>
+<body class="inner">
+  <canvas id="bg"></canvas>
+  <div class="progress" id="progress"></div>
+  <header class="nav" id="nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">AY</span><span class="logo-dot"></span></a>
+    <nav><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../projects.html" class="active">Projects</a></li><li><a href="../teaching.html">Teaching</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../achievements.html">Achievements</a></li><li><a href="../journey.html">Journey</a></li><li><a href="#contact" class="nav-cta">Contact</a></li></ul></nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <section class="section page-top">
+    <a class="back mono reveal" href="../projects.html">← All projects</a>
+    <div class="card-top reveal" style="margin-top:18px"><span class="badge">EE618 · Course project</span><span class="date mono">Oct – Nov 2025</span></div>
+    <h1 class="dtitle reveal">Two-Stage OTA: Design, Layout &amp; Post-Layout</h1>
+    <p class="page-sub reveal">EE618 · CMOS Analog IC Design · Oct – Nov 2025 · Guide: Prof. Rajesh Zele · GPDK045, 1.2 V</p>
+    <div class="stats dstats reveal"><div class="stat"><b>50.27 dB</b><span>DC gain</span></div><div class="stat"><b>306 MHz</b><span>UGF (tracking)</span></div><div class="stat"><b>84 nV/√Hz</b><span>spot noise</span></div></div>
+    <figure class="dfig reveal"><img src="../assets/img/ota.jpg" alt="Figure from Two-Stage OTA: Design, Layout &amp; Post-Layout"><figcaption>Figure from the project report</figcaption></figure>
+    <div class="dgrid">
+      <div class="skill-card reveal"><h3>What I did</h3><ul class="dlist"><li>Targeted DC gain ≥ 50 dB and UGF ≥ 100 MHz at 1.2 V</li><li>Implemented RC and Miller-tracking compensation from hand calculations and corner simulations</li><li>Laid out the OTA in 22.64 × 24.58 µm with clean DRC/LVS; verified with Quantus extraction</li></ul></div>
+      <div class="skill-card reveal"><h3>Tools</h3><div class="tags"><span>Cadence Virtuoso</span><span>Spectre</span><span>Quantus</span></div>
+        <h3 style="margin-top:22px">Reports</h3><div class="hero-cta" style="margin-top:6px"><a class="btn btn-primary" href="https://github.com/anujyadav10457/project-reports/blob/main/EE618_OTA_CP1.pdf" target="_blank" rel="noopener">Checkpoint 1 <span>↗</span></a><a class="btn btn-ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE618_OTA_Layout_PostLayout_CP2.pdf" target="_blank" rel="noopener">Checkpoint 2: layout &amp; post-layout <span>↗</span></a></div></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-box reveal">
+      <h2>Let's talk <span class="grad">circuits</span>.</h2>
+      <p>I'll be joining Texas Instruments in Bengaluru as an Analog Engineer in 2027. Always happy to talk about data converters, RF front-ends or anything silicon.</p>
+      <div class="hero-cta center">
+        <a class="btn btn-primary" href="mailto:anujyadav10457@gmail.com">anujyadav10457@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/anuj-yadav-bb4265249" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="footer mono">© <span id="yr"></span> Anuj Yadav · Mumbai, India</footer>
+  <script src="../assets/script.js"></script>
 </body>
 </html>

@@ -175,3 +175,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:
   .chip{font-size:.7rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* blurred confidential report preview */
+.report{position:relative;display:block;margin:-24px -24px 18px;height:150px;overflow:hidden;border-bottom:1px solid var(--line)}
+.report img,.rep-ph{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform .6s var(--ease)}
+.rep-ph{background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px),linear-gradient(120deg,rgba(76,201,240,.18),rgba(123,97,255,.18),rgba(247,37,133,.14))}
+.report::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,15,.1),rgba(7,9,15,.75))}
+.lock{position:absolute;left:14px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:7px;font-size:.74rem;padding:6px 11px;border-radius:999px;background:rgba(10,13,22,.75);border:1px solid var(--line);color:var(--txt);backdrop-filter:blur(6px)}
+.lock svg{width:13px;height:13px;fill:var(--gold)}
+.card:hover .report img,.card:hover .rep-ph{transform:scale(1.14)}

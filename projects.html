@@ -19,107 +19,77 @@
   <div class="progress" id="progress"></div>
   <header class="nav" id="nav">
     <a href="index.html" class="logo"><span class="logo-mark">AY</span><span class="logo-dot"></span></a>
-    <nav><ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="projects.html" class="active">Projects</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="skills.html">Skills</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="journey.html">Journey</a></li><li><a href="#contact" class="nav-cta">Contact</a></li></ul></nav>
+    <nav><ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="projects.html" class="active">Projects</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="courses.html">Courses</a></li><li><a href="skills.html">Skills</a></li><li><a href="achievements.html">Achievements</a></li><li><a href="journey.html">Journey</a></li><li><a href="#contact" class="nav-cta">Contact</a></li></ul></nav>
     <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
   </header>
 
   <section class="section page-top" id="projects">
-    <div class="section-head reveal"><span class="mono idx">01</span><h2>Projects</h2></div><p class="page-sub reveal">Course, competition and lab work at IIT Bombay — every project links its full report.</p>
+    <div class="section-head reveal"><span class="mono idx">01</span><h2>Projects</h2></div><p class="page-sub reveal">Course, competition and lab work at IIT Bombay. Open any project for details and its full report.</p>
     <div class="filters reveal" id="filters">
       <button class="active" data-f="all">All</button><button data-f="mixed">Mixed-signal</button><button data-f="analog">Analog</button>
       <button data-f="rf">RF</button><button data-f="digital">Digital</button><button data-f="embedded">Embedded</button>
     </div>
-    <div class="projects" id="projectGrid"><article class="card reveal" data-cat="mixed digital">
-        <a class="thumb" href="projects/interiit-decimation-filter.html"><img src="assets/img/interiit.jpg" alt="Figure from Decimation-Filter ASIC for a ΔΣ ADC" loading="lazy"></a>
+    <div class="projects" id="projectGrid"><a class="card reveal" data-cat="mixed digital" href="projects/interiit-decimation-filter.html">
+        <div class="thumb"><img src="assets/img/interiit.svg" alt="Illustration: Decimation-Filter ASIC for a ΔΣ ADC" loading="lazy"></div>
         <div class="card-top"><span class="badge gold">🥈 Inter IIT Silver</span><span class="date mono">Nov – Dec 2025</span></div>
-        <h3><a href="projects/interiit-decimation-filter.html">Decimation-Filter ASIC for a ΔΣ ADC</a></h3>
+        <h3>Decimation-Filter ASIC for a ΔΣ ADC</h3>
         <p class="sub">Inter IIT Tech Meet 14.0 · ISRO-SAC · Team Lead (6)</p>
-        <ul><li>Studied and modelled continuous-time, discrete-time and hybrid ΔΣ modulators; selected a 3rd-order DT modulator to meet a 19-bit ENOB target</li><li>Analysed clock jitter, aliasing and flicker noise; added an anti-aliasing filter and chopping for robustness</li><li>Designed a CIC(64) + FIR + 3-stage half-band decimation chain in MATLAB and Verilog and took it through synthesis and post-layout</li></ul>
-        <div class="metrics"><span><b>20.79 bit</b> ENOB (post-layout)</span><span><b>126.86 dB</b> SNR</span><span><b>19 bit</b> target</span></div>
-        <div class="tech"><span>MATLAB</span><span>Simulink</span><span>Verilog</span><span>Cadence Genus</span><span>Innovus</span></div>
-        <div class="card-links"><a class="lnk" href="projects/interiit-decimation-filter.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/InterIIT14_DecimationFilter_ASIC_Report_Part1_p1-9.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="mixed analog">
-        <a class="thumb" href="projects/delta-sigma-adc.html"><img src="assets/img/dsm.jpg" alt="Figure from Ultra-Low-Power ΔΣ ADC with Decimation Filter" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="mixed analog" href="projects/delta-sigma-adc.html">
+        <div class="thumb"><img src="assets/img/dsm.svg" alt="Illustration: Ultra-Low-Power ΔΣ ADC with Decimation Filter" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE781 · Course project</span><span class="date mono">Sep – Nov 2025</span></div>
-        <h3><a href="projects/delta-sigma-adc.html">Ultra-Low-Power ΔΣ ADC with Decimation Filter</a></h3>
+        <h3>Ultra-Low-Power ΔΣ ADC with Decimation Filter</h3>
         <p class="sub">IC Design for Sensor Systems · Team of 2</p>
-        <ul><li>Designed a 400 mV sub-threshold dynamic comparator with weighted summation, removing the need for an active adder</li><li>Built an auto-shutdown clock-gating network and a PMOS current-starved clock generator</li><li>Verified comparator offset below 5 mV with auto-shutdown enabled</li></ul>
-        <div class="metrics"><span><b>140 nW</b> total power</span><span><b>640 kHz</b> clock</span><span><b>32</b> OSR</span></div>
-        <div class="tech"><span>Cadence Virtuoso</span><span>Spectre</span></div>
-        <div class="card-links"><a class="lnk" href="projects/delta-sigma-adc.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE781_DeltaSigma_ADC_Phase1_Report.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="mixed">
-        <a class="thumb" href="projects/sar-adc.html"><img src="assets/img/sar.jpg" alt="Figure from 10-bit Differential SAR ADC at 200 MS/s" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="mixed" href="projects/sar-adc.html">
+        <div class="thumb"><img src="assets/img/sar.svg" alt="Illustration: 10-bit Differential SAR ADC at 200 MS/s" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE719 · Course project</span><span class="date mono">Mar – Apr 2026</span></div>
-        <h3><a href="projects/sar-adc.html">10-bit Differential SAR ADC at 200 MS/s</a></h3>
+        <h3>10-bit Differential SAR ADC at 200 MS/s</h3>
         <p class="sub">Mixed-Signal VLSI Design · Team of 2 · Grade AA</p>
-        <ul><li>Sized a bootstrapped switch and a pre-amplifier + latch comparator from hand calculations and Cadence Virtuoso</li><li>Designed a split-capacitor DAC and the SAR/CRS control logic to complete the conversion loop</li><li>Measured ENOB from a 4096-point FFT of the output spectrum</li></ul>
-        <div class="metrics"><span><b>≈ 9.5 bit</b> ENOB</span><span><b>236 ps</b> comparator decision</span><span><b>200 MHz</b> sampling</span></div>
-        <div class="tech"><span>Cadence Virtuoso</span><span>Spectre</span><span>MATLAB</span></div>
-        <div class="card-links"><a class="lnk" href="projects/sar-adc.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE719_SAR_ADC_Course_Project.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="rf">
-        <a class="thumb" href="projects/gps-lna.html"><img src="assets/img/lna.jpg" alt="Figure from Ultra-Low-Noise LNA for GPS L2 (1.2 GHz)" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="rf" href="projects/gps-lna.html">
+        <div class="thumb"><img src="assets/img/lna.svg" alt="Illustration: Ultra-Low-Noise LNA for GPS L2 (1.2 GHz)" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE619 · Course project</span><span class="date mono">Mar 2026</span></div>
-        <h3><a href="projects/gps-lna.html">Ultra-Low-Noise LNA for GPS L2 (1.2 GHz)</a></h3>
+        <h3>Ultra-Low-Noise LNA for GPS L2 (1.2 GHz)</h3>
         <p class="sub">RF Microelectronics Chip Design</p>
-        <ul><li>Targeted NF ≤ 1.9 dB and 14–18 dB gain for a GPS L2-band receiver</li><li>Derived gm and matching-network inductances analytically, then tuned through full-circuit RF simulation</li><li>Unconditionally stable across the band (Kf = 40.9 – 58.8)</li></ul>
-        <div class="metrics"><span><b>1.1 dB</b> noise figure</span><span><b>14.3–17.8 dB</b> gain</span><span><b>≤ −12.5 dB</b> S11</span></div>
-        <div class="tech"><span>Cadence SpectreRF</span><span>Virtuoso</span></div>
-        <div class="card-links"><a class="lnk" href="projects/gps-lna.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE619_LNA_GPS_L2_1p2GHz.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="rf">
-        <a class="thumb" href="projects/wlan-mixer.html"><img src="assets/img/mixer.jpg" alt="Figure from 2.45 GHz Double-Balanced Mixer for WLAN" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="rf" href="projects/wlan-mixer.html">
+        <div class="thumb"><img src="assets/img/mixer.svg" alt="Illustration: 2.45 GHz Double-Balanced Mixer for WLAN" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE619 · Course project</span><span class="date mono">Apr 2026</span></div>
-        <h3><a href="projects/wlan-mixer.html">2.45 GHz Double-Balanced Mixer for WLAN</a></h3>
+        <h3>2.45 GHz Double-Balanced Mixer for WLAN</h3>
         <p class="sub">RF Microelectronics Chip Design</p>
-        <ul><li>Targeted conversion gain ≥ 10 dB and NF ≤ 13 dB</li><li>Derived the required gm and device widths analytically; optimised RF and LO sizing in SpectreRF</li><li>Met every specification at the nominal corner</li></ul>
-        <div class="metrics"><span><b>10.3 dB</b> gain</span><span><b>12.4 dB</b> NF</span><span><b>4.2 dBm</b> IIP3</span></div>
-        <div class="tech"><span>Cadence SpectreRF</span><span>Virtuoso</span></div>
-        <div class="card-links"><a class="lnk" href="projects/wlan-mixer.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE619_Mixer_2p45GHz_WLAN.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="analog">
-        <a class="thumb" href="projects/two-stage-ota.html"><img src="assets/img/ota.jpg" alt="Figure from Two-Stage OTA: Design, Layout &amp; Post-Layout" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="analog" href="projects/two-stage-ota.html">
+        <div class="thumb"><img src="assets/img/ota.svg" alt="Illustration: Two-Stage OTA: Design, Layout &amp; Post-Layout" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE618 · Course project</span><span class="date mono">Oct – Nov 2025</span></div>
-        <h3><a href="projects/two-stage-ota.html">Two-Stage OTA: Design, Layout &amp; Post-Layout</a></h3>
+        <h3>Two-Stage OTA: Design, Layout &amp; Post-Layout</h3>
         <p class="sub">CMOS Analog IC Design · GPDK045 · 1.2 V</p>
-        <ul><li>Targeted DC gain ≥ 50 dB and UGF ≥ 100 MHz at 1.2 V</li><li>Implemented RC and Miller-tracking compensation from hand calculations and corner simulations</li><li>Laid out the OTA in 22.64 × 24.58 µm with clean DRC/LVS; verified with Quantus extraction</li></ul>
-        <div class="metrics"><span><b>50.27 dB</b> DC gain</span><span><b>306 MHz</b> UGF (tracking)</span><span><b>84 nV/√Hz</b> spot noise</span></div>
-        <div class="tech"><span>Cadence Virtuoso</span><span>Spectre</span><span>Quantus</span></div>
-        <div class="card-links"><a class="lnk" href="projects/two-stage-ota.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE618_OTA_CP1.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="digital">
-        <a class="thumb" href="projects/tpu.html"><img src="assets/img/tpu.jpg" alt="Figure from Tensor Processing Unit (FP32)" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="digital" href="projects/tpu.html">
+        <div class="thumb"><img src="assets/img/tpu.svg" alt="Illustration: Tensor Processing Unit (FP32)" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE671 · Course project</span><span class="date mono">Nov 2025</span></div>
-        <h3><a href="projects/tpu.html">Tensor Processing Unit (FP32)</a></h3>
+        <h3>Tensor Processing Unit (FP32)</h3>
         <p class="sub">VLSI Design · Team of 4</p>
-        <ul><li>Built floating-point adder, multiplier and PE modules; modular matmul, matAdd and transpose datapaths</li><li>Synthesised the matmul core in Cadence Genus and carried it through place-and-route in Innovus</li></ul>
-        <div class="metrics"><span><b>1.2 ns</b> worst setup slack</span><span><b>76K µm²</b> area</span><span><b>7.8 mW</b> power</span></div>
-        <div class="tech"><span>Verilog</span><span>Cadence Genus</span><span>Innovus</span></div>
-        <div class="card-links"><a class="lnk" href="projects/tpu.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE671_TPU_Endsem_Project.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="digital analog">
-        <a class="thumb" href="projects/standard-cells.html"><img src="assets/img/stdcell.jpg" alt="Figure from Standard-Cell Characterisation" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="digital analog" href="projects/standard-cells.html">
+        <div class="thumb"><img src="assets/img/stdcell.svg" alt="Illustration: Standard-Cell Characterisation" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE671 · Course project</span><span class="date mono">Sep 2025</span></div>
-        <h3><a href="projects/standard-cells.html">Standard-Cell Characterisation</a></h3>
+        <h3>Standard-Cell Characterisation</h3>
         <p class="sub">VLSI Design · Team of 4</p>
-        <ul><li>Designed and laid out a buffer, a 2-input NAND and a D flip-flop</li><li>Verified each cell with DRC and LVS and extracted post-layout netlists</li><li>Characterised delay and power tables from post-layout simulation</li></ul>
-        <div class="metrics"><span><b>3</b> cells</span><span><b>5.7 × 2.7 µm</b> buffer area</span></div>
-        <div class="tech"><span>Cadence Virtuoso</span><span>PEX</span></div>
-        <div class="card-links"><a class="lnk" href="projects/standard-cells.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE671_Standard_Cell_Characterization.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="digital">
-        <a class="thumb" href="projects/pipelined-risc.html"><img src="assets/img/risc.jpg" alt="Figure from 6-Stage Pipelined 16-bit RISC Processor" loading="lazy"></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="digital" href="projects/pipelined-risc.html">
+        <div class="thumb"><img src="assets/img/risc.svg" alt="Illustration: 6-Stage Pipelined 16-bit RISC Processor" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE309 · Course project</span><span class="date mono">VHDL</span></div>
-        <h3><a href="projects/pipelined-risc.html">6-Stage Pipelined 16-bit RISC Processor</a></h3>
+        <h3>6-Stage Pipelined 16-bit RISC Processor</h3>
         <p class="sub">Microprocessors · Team of 4</p>
-        <ul><li>Six-stage IF → ID → RR → EX → MEM → WB pipeline implementing the IITB-RISC ISA</li><li>Hazard-detection and forwarding logic, plus load/store-multiple sequencing</li><li>Branch prediction table with 1-bit history to cut control-hazard stalls</li></ul>
-        <div class="metrics"><span><b>6</b> stages</span><span><b>8</b> registers</span><span><b>1-bit</b> branch history</span></div>
-        <div class="tech"><span>VHDL</span><span>Quartus</span></div>
-        <div class="card-links"><a class="lnk" href="projects/pipelined-risc.html">Details →</a><a class="lnk ghost" href="https://github.com/anujyadav10457/project-reports/blob/main/EE309_6Stage_Pipelined_RISC_Processor.pdf" target="_blank" rel="noopener">Report ↗</a></div>
-      </article><article class="card reveal" data-cat="embedded">
-        <a class="thumb ph" href="projects/shm-system.html"><span>PCB · embedded system</span></a>
+        <span class="more mono">View details →</span>
+      </a><a class="card reveal" data-cat="embedded" href="projects/shm-system.html">
+        <div class="thumb"><img src="assets/img/shm.svg" alt="Illustration: Wireless Structural-Health-Monitoring System" loading="lazy"></div>
         <div class="card-top"><span class="badge">EE344 · Electronic Design Lab</span><span class="date mono">Jan – Apr 2025</span></div>
-        <h3><a href="projects/shm-system.html">Wireless Structural-Health-Monitoring System</a></h3>
+        <h3>Wireless Structural-Health-Monitoring System</h3>
         <p class="sub">dsPIC33A platform · Team of 5</p>
-        <ul><li>Eight configurable PZT transducer channels selected through a MUX/switch network</li><li>Tx/Rx PCB chain with DAC7821, MAX1426 ADC, INA128 and an OPA454 driver (up to 100 Vp-p)</li><li>Hand-soldered 48 fine-pitch pins; streamed damage-index maps over ESP32 Wi-Fi</li></ul>
-        <div class="metrics"><span><b>8</b> channels</span><span><b>20 Vp-p</b> excitation</span></div>
-        <div class="tech"><span>dsPIC33A</span><span>KiCAD</span><span>ESP32</span></div>
-        <div class="card-links"><a class="lnk" href="projects/shm-system.html">Details →</a></div>
-      </article></div>
+        <span class="more mono">View details →</span>
+      </a></div>
   </section>
 
   <section class="section contact" id="contact">

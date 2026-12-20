@@ -2,108 +2,289 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Anuj Yadav | Portfolio</title>
-
-  <!-- Styles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anuj Yadav | Analog, Mixed-Signal &amp; RF IC Design</title>
+  <meta name="claude:search" content="A one-page personal portfolio for an electrical engineering student focused on analog, mixed-signal and RF chip design. Visitors scroll through an about section, skills, filterable project cards with key results, achievements, a leadership timeline and contact links. Dark animated look with a moving waveform background, like a developer or engineer portfolio site." />
+  <meta name="description" content="Anuj Yadav — Dual Degree (B.Tech + M.Tech) Electrical Engineering, IIT Bombay. Analog, mixed-signal and RF IC design: ΔΣ and SAR ADCs, LNAs, mixers, OTAs." />
+  <meta property="og:title" content="Anuj Yadav | Analog, Mixed-Signal & RF IC Design" />
+  <meta property="og:description" content="Dual Degree EE @ IIT Bombay — ΔΣ ADCs, SAR ADCs, LNAs, mixers, OTAs." />
+  <meta property="og:image" content="profile.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="light-theme.css" id="light-theme" disabled />
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-
 <body>
-  <main>
-    <!-- SIDEBAR -->
-    <aside class="sidebar" data-sidebar>
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img src="Profile.png" alt="Anuj Yadav" width="80" />
-        </figure>
-        <div class="info-content">
-          <h1 class="name" title="Anuj Yadav">Anuj Yadav</h1>
-          <p class="title"> B.Tech. Electrical Student </br> @ IIT Bombay </br> INAO qualified</p>
-        </div>
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
+  <canvas id="bg"></canvas>
+  <div class="progress" id="progress"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span class="logo-mark">AY</span><span class="logo-dot"></span></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <p class="eyebrow mono"><span class="pulse"></span> Open to analog / mixed-signal / RF roles · 2027</p>
+      <h1>Hi, I'm <span class="grad">Anuj Yadav</span></h1>
+      <h2 class="typed-line">I design <span id="typed" class="typed"></span><span class="caret">|</span></h2>
+      <p class="lead">Dual Degree (B.Tech + M.Tech) in Electrical Engineering at <strong>IIT Bombay</strong>. I turn specs into silicon — from hand calculations and system models to transistor-level design, layout and post-layout sign-off.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">See my work <span>→</span></a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
-
-      <div class="sidebar-info_more">
-        <div class="separator"></div>
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box"><ion-icon name="mail-outline"></ion-icon></div>
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <a href="mailto:anujyadav10457@gmail.com" class="contact-link">anujyadav10457@gmail.com</a>
-            </div>
-          </li>
-          <li class="contact-item">
-            <div class="icon-box"><ion-icon name="location-outline"></ion-icon></div>
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-              <address>Mumbai, India</address>
-            </div>
-          </li>
-        </ul>
-        <div class="separator"></div>
-        <ul class="social-list">
-          <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-github"></ion-icon></a></li>
-          <li class="social-item"><a href="#" class="social-link"><ion-icon name="logo-linkedin"></ion-icon></a></li>
-        </ul>
-        <div class="separator"></div>
-        <button id="theme-toggle" class="theme-toggle">Toggle Light/Dark Theme</button>
+      <div class="hero-social">
+        <a href="https://www.linkedin.com/in/anuj-yadav-bb4265249" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.44 0h4.37v1.92h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v7.45h-4.55v-6.6c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V22H7.66V8z"/></svg></a>
+        <a href="https://github.com/anujyadav10457" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a href="mailto:anujyadav10457@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.85-8 5-8-5V17h16V9.85z"/></svg></a>
       </div>
-    </aside>
+    </div>
+    <div class="hero-visual">
+      <div class="photo-ring">
+        <div class="ring r1"></div><div class="ring r2"></div>
+        <img src="profile.jpg" alt="Anuj Yadav" />
+      </div>
+      <div class="chip chip-a mono">ENOB 20.79 bit</div>
+      <div class="chip chip-b mono">NF 1.1 dB</div>
+      <div class="chip chip-c mono">140 nW ΔΣ</div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll"><span></span></a>
+  </section>
 
-    <!-- MAIN CONTENT -->
-    <div class="main-content">
-      <!-- NAVBAR -->
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item"><button class="navbar-link active" data-nav-link>About</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link>Resume</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link>Portfolio</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link>Projects</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link>Research</button></li>
-          <li class="navbar-item"><button class="navbar-link" data-nav-link>Blog</button></li>
+  <!-- STATS -->
+  <section class="stats reveal">
+    <div class="stat"><b data-count="20.79" data-dec="2">0</b><span>bit ENOB — Inter IIT decimation filter (post-layout)</span></div>
+    <div class="stat"><b data-count="1.1" data-dec="1">0</b><span>dB noise figure — 1.2 GHz GPS LNA</span></div>
+    <div class="stat"><b data-count="140">0</b><span>nW — sub-threshold ΔΣ ADC</span></div>
+    <div class="stat"><b data-count="236">0</b><span>ps comparator decision — 10-bit SAR ADC</span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-head reveal"><span class="mono idx">01</span><h2>About me</h2></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a final-year Dual Degree student at IIT Bombay who loves the part of engineering where physics meets precision. Most of my time goes into <strong>analog and mixed-signal IC design</strong> — data converters (ΔΣ and SAR ADCs), amplifiers, comparators and the clocking around them — and increasingly into <strong>RF front-ends</strong> like LNAs and mixers.</p>
+        <p>I like working across the whole chain: a MATLAB/Simulink model to pick the architecture, hand analysis to size it, Cadence Virtuoso/Spectre to prove it, and layout plus post-layout extraction to make sure it survives reality.</p>
+        <p>Outside the lab I've led a 6-member Inter IIT team to a Silver, mentored sophomores, TA'd an IC design course, and taught visually impaired children with NSS.</p>
+      </div>
+      <div class="about-cards">
+        <div class="mini-card reveal"><div class="mc-icon">🎓</div><div><h4>IIT Bombay</h4><p>Dual Degree, Electrical Engineering · 2022 – 2027 · CPI 8.07</p></div></div>
+        <div class="mini-card reveal"><div class="mc-icon">📈</div><div><h4>Data converters</h4><p>ΔΣ modulators, SAR ADCs, decimation filters, comparators</p></div></div>
+        <div class="mini-card reveal"><div class="mc-icon">📡</div><div><h4>RF front-ends</h4><p>LNAs, mixers, matching networks, noise &amp; linearity</p></div></div>
+        <div class="mini-card reveal"><div class="mc-icon">🧩</div><div><h4>Digital &amp; systems</h4><p>Pipelined RISC CPU, TPU in Verilog, embedded PCB systems</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-head reveal"><span class="mono idx">02</span><h2>Toolbox</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>Circuit design</h3>
+        <div class="tags"><span>OTAs &amp; compensation</span><span>ΔΣ modulators</span><span>SAR ADCs</span><span>Comparators</span><span>Bootstrapped switches</span><span>Cap-DACs</span><span>LNAs</span><span>Mixers</span><span>Sub-threshold design</span><span>Clock gating</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>EDA &amp; simulation</h3>
+        <div class="tags"><span>Cadence Virtuoso</span><span>Spectre / SpectreRF</span><span>Quantus (PEX)</span><span>Genus</span><span>Innovus</span><span>LTspice</span><span>MATLAB</span><span>Simulink</span><span>KiCAD</span><span>Quartus</span><span>GNURadio</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Languages</h3>
+        <div class="tags"><span>Verilog</span><span>VHDL</span><span>Python</span><span>C++</span><span>LaTeX</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Coursework</h3>
+        <div class="tags"><span>CMOS Analog VLSI</span><span>Mixed-Signal VLSI</span><span>RF Microelectronics</span><span>Digital VLSI</span><span>IC Design for Sensors</span><span>Processor Design</span><span>DSP</span><span>Control Systems</span><span>Verification &amp; Testing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-head reveal"><span class="mono idx">03</span><h2>Projects</h2></div>
+    <div class="filters reveal" id="filters">
+      <button class="active" data-f="all">All</button>
+      <button data-f="mixed">Mixed-signal</button>
+      <button data-f="analog">Analog</button>
+      <button data-f="rf">RF</button>
+      <button data-f="digital">Digital</button>
+      <button data-f="embedded">Embedded</button>
+    </div>
+    <div class="projects" id="projectGrid">
+
+      <article class="card reveal" data-cat="mixed digital">
+        <div class="card-top"><span class="badge gold">🥈 Inter IIT Silver</span><span class="date mono">Nov – Dec 2025</span></div>
+        <h3>Decimation-Filter ASIC for a ΔΣ ADC</h3>
+        <p class="sub">Inter IIT Tech Meet 14.0 · ISRO-SAC problem statement · Team Lead (6)</p>
+        <ul>
+          <li>Compared CT, DT and hybrid ΔΣ modulators; chose a 3rd-order DT modulator for a 19-bit ENOB target</li>
+          <li>Studied clock jitter, aliasing and flicker noise; added an anti-aliasing filter and chopping</li>
+          <li>Built a CIC(64) + FIR + 3 half-band chain in MATLAB/Verilog through synthesis and post-layout</li>
         </ul>
-      </nav>
-
-      <!-- ABOUT -->
-      <article class="about active" data-page="about">
-        <header><h2 class="h2 article-title">About me</h2></header>
-        <section class="about-text">
-          <p>
-            I am an electrical engineering student at IIT Bombay, with expertise in analog and digital circuit design, processor design, microprocessors, signal processing, machine learning, deep learning, and statistics. I enjoy solving interdisciplinary problems that blend hardware with intelligent systems.
-          </p>
-        </section>
+        <div class="metrics"><span><b>20.79</b> bit ENOB</span><span><b>126.86</b> dB SNR</span></div>
+        <div class="tech"><span>MATLAB</span><span>Simulink</span><span>Verilog</span><span>Genus</span><span>Innovus</span></div>
       </article>
 
-      <!-- PLACEHOLDER SECTIONS -->
-      <article class="resume" data-page="resume"><header><h2 class="h2 article-title">Resume</h2></header><p style="color: var(--light-gray);">Coming soon.</p></article>
-      <article class="portfolio" data-page="portfolio"><header><h2 class="h2 article-title">Portfolio</h2></header><p style="color: var(--light-gray);">Coming soon.</p></article>
-      <article class="projects" data-page="projects"><header><h2 class="h2 article-title">Projects</h2></header><p style="color: var(--light-gray);">Projects will be listed here soon.</p></article>
-      <article class="research" data-page="research"><header><h2 class="h2 article-title">Research</h2></header><p style="color: var(--light-gray);">Research work will be updated soon.</p></article>
-      <article class="blog" data-page="blog"><header><h2 class="h2 article-title">Blog</h2></header><p style="color: var(--light-gray);">Blog posts coming soon.</p></article>
-    </div>
-  </main>
+      <article class="card reveal" data-cat="mixed analog">
+        <div class="card-top"><span class="badge">EE781 · Course project</span><span class="date mono">Sep – Nov 2025</span></div>
+        <h3>Ultra-Low-Power ΔΣ ADC with Decimation Filter</h3>
+        <p class="sub">IC Design for Sensor Systems · Team of 2</p>
+        <ul>
+          <li>400 mV sub-threshold dynamic comparator with weighted summation — no active adder needed</li>
+          <li>Auto-shutdown clock-gating network and a PMOS current-starved clock generator</li>
+          <li>Comparator offset verified below 5 mV with auto-shutdown enabled</li>
+        </ul>
+        <div class="metrics"><span><b>140</b> nW</span><span><b>640</b> kHz</span><span>OSR <b>32</b></span></div>
+        <div class="tech"><span>Cadence Virtuoso</span><span>Spectre</span></div>
+      </article>
 
-  <!-- JS & ICONS -->
-  <script>
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      const lightTheme = document.getElementById('light-theme');
-      lightTheme.disabled = !lightTheme.disabled;
-    });
-  </script>
+      <article class="card reveal" data-cat="mixed">
+        <div class="card-top"><span class="badge">EE719 · Course project</span><span class="date mono">Mar – Apr 2026</span></div>
+        <h3>10-bit Differential SAR ADC @ 200 MS/s</h3>
+        <p class="sub">Mixed-Signal VLSI Design · Team of 2 · Grade AA</p>
+        <ul>
+          <li>Sized a bootstrapped switch and a pre-amp + latch comparator from hand calculations</li>
+          <li>Split-capacitor DAC with SAR/CRS control logic closing the full conversion loop</li>
+          <li>ENOB measured from a 4096-point FFT of the output spectrum</li>
+        </ul>
+        <div class="metrics"><span>ENOB ≈ <b>9.5</b> bit</span><span><b>236</b> ps decision</span></div>
+        <div class="tech"><span>Cadence Virtuoso</span><span>Spectre</span><span>MATLAB</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="rf">
+        <div class="card-top"><span class="badge">EE619 · Course project</span><span class="date mono">Mar 2026</span></div>
+        <h3>Ultra-Low-Noise LNA for GPS L2 (1.2 GHz)</h3>
+        <p class="sub">RF Microelectronics Chip Design</p>
+        <ul>
+          <li>Cascode common-source LNA targeting NF ≤ 1.9 dB and 14–18 dB gain</li>
+          <li>Derived g<sub>m</sub> and matching inductances analytically, then tuned in full RF simulation</li>
+          <li>Unconditionally stable across band (K<sub>f</sub> = 40.9 – 58.8)</li>
+        </ul>
+        <div class="metrics"><span>NF <b>1.1</b> dB</span><span><b>14.3–17.8</b> dB gain</span><span>S<sub>11</sub> ≤ <b>−12.5</b> dB</span></div>
+        <div class="tech"><span>SpectreRF</span><span>Virtuoso</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="rf">
+        <div class="card-top"><span class="badge">EE619 · Course project</span><span class="date mono">Apr 2026</span></div>
+        <h3>2.45 GHz Double-Balanced Mixer for WLAN</h3>
+        <p class="sub">RF Microelectronics Chip Design</p>
+        <ul>
+          <li>Double-balanced (Gilbert-cell) active down-conversion mixer for a WLAN receiver</li>
+          <li>Analytical g<sub>m</sub>/width derivation, then RF and LO device optimisation in SpectreRF</li>
+          <li>Met every target: gain ≥ 10 dB and NF ≤ 13 dB</li>
+        </ul>
+        <div class="metrics"><span><b>10.3</b> dB gain</span><span>NF <b>12.4</b> dB</span><span>IIP3 <b>4.2</b> dBm</span></div>
+        <div class="tech"><span>SpectreRF</span><span>Virtuoso</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="analog">
+        <div class="card-top"><span class="badge">EE618 · Course project</span><span class="date mono">Oct – Nov 2025</span></div>
+        <h3>Two-Stage OTA: Design → Layout → Post-Layout</h3>
+        <p class="sub">CMOS Analog IC Design · GPDK045 · 1.2 V</p>
+        <ul>
+          <li>NMOS-input two-stage OTA with RC and Miller-tracking compensation</li>
+          <li>Corner simulations, then a 22.64 × 24.58 µm layout with clean DRC/LVS</li>
+          <li>Post-layout verification with Quantus parasitic extraction</li>
+        </ul>
+        <div class="metrics"><span><b>50.27</b> dB gain</span><span>UGF <b>306</b> MHz</span><span><b>84</b> nV/√Hz</span></div>
+        <div class="tech"><span>Virtuoso</span><span>GPDK045</span><span>Quantus</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="digital">
+        <div class="card-top"><span class="badge">EE671 · Course project</span><span class="date mono">Nov 2025</span></div>
+        <h3>Tensor Processing Unit (FP32)</h3>
+        <p class="sub">Digital VLSI Design · Team of 4</p>
+        <ul>
+          <li>Verilog TPU for 1024 × 1024 matrix multiplication on 32-bit floating point</li>
+          <li>Floating-point adder, multiplier and PE modules; matmul, matAdd and transpose datapaths</li>
+          <li>matmul core synthesised in Genus and placed &amp; routed in Innovus</li>
+        </ul>
+        <div class="metrics"><span><b>1.2</b> ns setup slack</span><span><b>76K</b> µm²</span><span><b>7.8</b> mW</span></div>
+        <div class="tech"><span>Verilog</span><span>Genus</span><span>Innovus</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="digital">
+        <div class="card-top"><span class="badge">EE309 · Course project</span><span class="date mono">VHDL</span></div>
+        <h3>6-Stage Pipelined 16-bit RISC Processor</h3>
+        <p class="sub">Microprocessors · Team of 4</p>
+        <ul>
+          <li>IF → ID → RR → EX → MEM → WB pipeline in VHDL implementing the IITB-RISC ISA</li>
+          <li>Hazard-detection and forwarding unit, plus load/store-multiple sequencing</li>
+          <li>Branch prediction table with 1-bit history to cut control-hazard stalls</li>
+        </ul>
+        <div class="metrics"><span><b>6</b> stages</span><span><b>8</b> registers</span><span>1-bit BHT</span></div>
+        <div class="tech"><span>VHDL</span><span>Quartus</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="embedded">
+        <div class="card-top"><span class="badge">EE344 · Electronic Design Lab</span><span class="date mono">Jan – Apr 2025</span></div>
+        <h3>Wireless Structural-Health-Monitoring System for Pipes</h3>
+        <p class="sub">dsPIC33A platform · Team of 5</p>
+        <ul>
+          <li>8 configurable PZT transducer channels selected through a MUX/switch network</li>
+          <li>Tx/Rx PCB chain: DAC7821, MAX1426 ADC, INA128, OPA454 driver (up to 100 Vp-p)</li>
+          <li>Hand-soldered 48 fine-pitch pins; damage-index maps streamed over ESP32 Wi-Fi</li>
+        </ul>
+        <div class="metrics"><span><b>8</b> channels</span><span><b>20</b> Vp-p excitation</span></div>
+        <div class="tech"><span>dsPIC33A</span><span>KiCAD</span><span>ESP32</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="section" id="achievements">
+    <div class="section-head reveal"><span class="mono idx">04</span><h2>Achievements</h2></div>
+    <div class="ach-grid">
+      <div class="ach reveal"><span class="ach-ico">🏅</span><h4>Qualcomm Innovation Fellowship 2026</h4><p>Advanced to the final round</p></div>
+      <div class="ach reveal"><span class="ach-ico">🥈</span><h4>Inter IIT Tech Meet 14.0 — Silver</h4><p>ISRO-SAC ΔΣ ADC problem statement, as team lead</p></div>
+      <div class="ach reveal"><span class="ach-ico">🔭</span><h4>INAO selection (Astronomy)</h4><p>Among 264 selected from 7,970 in the Indian Olympiad Qualifier · 2022</p></div>
+      <div class="ach reveal"><span class="ach-ico">🧮</span><h4>Unicus Mathematics Olympiad</h4><p>8th Zonal Rank, North Zone · 2020</p></div>
+      <div class="ach reveal"><span class="ach-ico">🏆</span><h4>District Mathematics Olympiad — 1st</h4><p>Classes 9–12 category, while in Class 10 · 2020</p></div>
+      <div class="ach reveal"><span class="ach-ico">📘</span><h4>Top grades in core VLSI</h4><p>AA in Mixed-Signal VLSI Design · AB in RF Chip Design</p></div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="section" id="journey">
+    <div class="section-head reveal"><span class="mono idx">05</span><h2>Journey &amp; leadership</h2></div>
+    <ol class="timeline">
+      <li class="reveal"><span class="t-date mono">Jul 2026 – now</span><h4>Teaching Assistant · EE781 IC Design for Sensor Systems</h4><p>Weekly tutorials, evaluating assignments and exams, and assessing research-paper presentations on R-to-V, ΔΣ ADC and INA circuits.</p></li>
+      <li class="reveal"><span class="t-date mono">Jul 2025 – Apr 2026</span><h4>Department Academic Mentor · EE, IIT Bombay</h4><p>Mentored 6 sophomores on courses, electives, internships and careers; ran Tutorial Service Centre sessions for Analog Systems.</p></li>
+      <li class="reveal"><span class="t-date mono">Nov – Dec 2025</span><h4>Team Lead · Inter IIT Tech Meet 14.0</h4><p>Led 6 engineers from architecture study to a post-layout decimation-filter ASIC — and a Silver trophy.</p></li>
+      <li class="reveal"><span class="t-date mono">Oct 2022 – Apr 2024</span><h4>Activity Associate · NSS Education Outreach</h4><p>Led 35 volunteers teaching 70 visually impaired children across 4 NGOs; guided 11 Dhruva NGO students into IITs (2 within AIR 5000).</p></li>
+      <li class="reveal"><span class="t-date mono">Jun – Dec 2023</span><h4>Admin Coordinator · Mood Indigo</h4><p>Asia's largest college cultural fest — ran judge logistics for 200+ judges across Mumbai and eliminations in 15+ cities.</p></li>
+      <li class="reveal"><span class="t-date mono">2022</span><h4>Joined IIT Bombay</h4><p>Dual Degree in Electrical Engineering — where the obsession with circuits began.</p></li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="contact-box reveal">
+      <h2>Let's build something <span class="grad">precise</span>.</h2>
+      <p>I'm looking for full-time analog, mixed-signal and RF IC design roles from 2027. Happy to talk about circuits, data converters or anything silicon.</p>
+      <div class="hero-cta center">
+        <a class="btn btn-primary" href="mailto:anujyadav10457@gmail.com">anujyadav10457@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/anuj-yadav-bb4265249" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer mono">© <span id="yr"></span> Anuj Yadav · Mumbai, India</footer>
+
   <script src="script.js"></script>
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 </body>
 </html>
